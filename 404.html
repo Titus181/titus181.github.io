@@ -30,7 +30,7 @@
 <body>
 <main>
   <p class="note">巷口大店長</p>
-  <div class="sign" id="name">巷口小店</div>
+  <div class="sign" id="name">巷口大店長</div>
   <p class="level" id="level"></p>
   <div class="card">
     <p id="lead">這家店的老闆邀請你來逛逛！</p>
@@ -53,9 +53,10 @@
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(store => {
       if (store.schema !== "store-visit-v1") return;
-      const name = typeof store.name === "string" && store.name ? store.name : "巷口小店";
+      const named = typeof store.name === "string" && store.name;
+      const name = named ? store.name : "巷口大店長";
       document.getElementById("name").textContent = name;
-      document.title = name + "｜巷口大店長";
+      if (named) document.title = name + "｜巷口大店長";
       if (Number.isInteger(store.level)) document.getElementById("level").textContent = "Lv." + store.level;
       const figures = Array.isArray(store.figures) ? store.figures.length : 0;
       lead.textContent = "「" + name + "」的店長邀請你來逛逛！" + (figures > 0 ? "收銀台還擺著 " + figures + " 隻店貓公仔。" : "");
